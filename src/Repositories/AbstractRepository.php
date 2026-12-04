@@ -172,6 +172,11 @@ abstract class AbstractRepository implements RepositoryInterface
         $model = $query->getModel();
         $table = $model->getTable();
 
+        // $sortOrder comes straight from the request: the query builder throws
+        // on anything but asc/desc, so normalise it instead of letting a bad
+        // value turn into a 500.
+        $sortOrder = strtolower($sortOrder) === 'asc' ? 'asc' : 'desc';
+
         if (str_contains($sortBy, '.')) {
             [$relationName, $column] = explode('.', $sortBy, 2);
 

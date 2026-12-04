@@ -20,17 +20,17 @@
     ],
     "require": {
         "php": "^8.4",
-        "laravel/framework": "^12.0",
+        "laravel/framework": "^13.0",
         "api-platform/laravel": "^4.3",
         "laravel/sanctum": "^4.2",
-        "laravel/tinker": "^2.9",
+        "laravel/tinker": "^3.0",
         "livewire/livewire": "^3.5",
         "spatie/laravel-model-states": "^2.14",
         "spatie/laravel-permission": "^6.23"
     },
     "require-dev": {
         "larastan/larastan": "^3.8",
-        "orchestra/testbench": "^10.0",
+        "orchestra/testbench": "^11.0",
         "phpstan/phpstan": "^2.0",
         "squizlabs/php_codesniffer": "^3.0",
         "friendsofphp/php-cs-fixer": "^3.0",

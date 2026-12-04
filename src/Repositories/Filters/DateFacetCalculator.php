@@ -17,10 +17,10 @@ class DateFacetCalculator
     {
         $base = $query->toBase()->whereNotNull($column);
 
-        /** @var object{min: ?string, max: ?string}|null $bounds */
-        $bounds = (clone $base)
-            ->selectRaw("MIN({$column}) as min, MAX({$column}) as max")
-            ->first();
+        // Aggregates through the builder (rather than a raw MIN/MAX select)
+        // so the column name is quoted by the grammar.
+        $min = (clone $base)->min($column);
+        $max = (clone $base)->max($column);
 
         $years = array_values(
             (clone $base)
@@ -34,8 +34,8 @@ class DateFacetCalculator
         );
 
         return (object) [
-            'min'   => $bounds?->min !== null ? DisplayTimezone::toDisplay($bounds->min)?->toDateString() : null,
-            'max'   => $bounds?->max !== null ? DisplayTimezone::toDisplay($bounds->max)?->toDateString() : null,
+            'min'   => $min !== null ? DisplayTimezone::toDisplay((string) $min)?->toDateString() : null,
+            'max'   => $max !== null ? DisplayTimezone::toDisplay((string) $max)?->toDateString() : null,
             'years' => $years,
         ];
     }

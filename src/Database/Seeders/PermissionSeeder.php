@@ -37,16 +37,16 @@ class PermissionSeeder extends Seeder
 
         Permission::updateOrCreate(['name' => 'manage roles', 'guard_name' => 'web']);
 
-        $this->command->info('Permissions table seeded!');
+        $this->command?->info('Permissions table seeded!');
         // updateOrCreate roles and assign existing permissions
 
         Role::updateOrCreate(['name' => 'Super-Admin', 'guard_name' => 'web']);
         // gets all permissions via Gate::before rule; see AuthServiceProvider
-        $this->command->info('Role Super-Admin seeded!');
+        $this->command?->info('Role Super-Admin seeded!');
 
         $role2 = Role::updateOrCreate(['name' => 'Admin', 'guard_name' => 'web']);
         $role2->givePermissionTo('access admin');
         $role2->givePermissionTo('view dashboard');
-        $this->command->info('Role Admin seeded!');
+        $this->command?->info('Role Admin seeded!');
     }
 }
